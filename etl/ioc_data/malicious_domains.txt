@@ -1,0 +1,12 @@
+# 内置样本恶意域名黑名单
+# 格式: domain,来源,标签,风险分
+evil.attacker.com,local_blacklist,C2:DNSTunnel,0.94
+malware-c2.ru,feodo_tracker,C2:Emotet,0.96
+phishing-bank.xyz,urlhaus,Phishing:Banking,0.91
+update-flash-player.com,urlhaus,Malware:Dropper,0.88
+cdn-microsoft-update.net,threatfox,Phishing:Microsoft,0.87
+free-vpn-download.top,local_blacklist,Malware:Adware,0.75
+invoice-2024.zip.ru,urlhaus,Malware:Ransomware,0.93
+secure-login-verify.com,threatfox,Phishing:Generic,0.85
+botnet-cc.onion.to,emerging_threats,Botnet:C2,0.97
+tracker.malware-host.pw,feodo_tracker,C2:IcedID,0.92

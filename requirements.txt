@@ -1,0 +1,9 @@
+neo4j
+fastapi
+uvicorn[standard]
+torch
+torch-geometric
+neo4j
+scikit-learn
+numpy
+pandas

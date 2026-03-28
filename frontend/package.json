@@ -1,0 +1,21 @@
+{
+  "name": "threat-viz",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@antv/g6": "^5.0.0",
+    "ant-design-vue": "^4.0.0",
+    "axios": "^1.6.0",
+    "countup.js": "^2.10.0",
+    "echarts": "^6.0.0",
+    "vue": "^3.4.0",
+    "vue-echarts": "^8.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vite": "^5.0.0"
+  }
+}

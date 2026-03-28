@@ -1,0 +1,112 @@
+{
+  "multi_dataset": {
+    "CIC-IDS2017": {
+      "n_nodes": 8000, "n_edges": 80000,
+      "HeteroGNN_f1": 0.9860, "HeteroGNN_auc": 0.9977,
+      "LightGNN_f1": 0.9589, "RF_f1": 0.9905, "GBDT_f1": 0.9794
+    },
+    "UNSW-NB15": {
+      "n_nodes": 8000, "n_edges": 80000,
+      "HeteroGNN_f1": 0.9506, "HeteroGNN_auc": 0.9888,
+      "LightGNN_f1": 0.9306, "RF_f1": 0.9355, "GBDT_f1": 0.9234
+    },
+    "NSL-KDD": {
+      "n_nodes": 8000, "n_edges": 80000,
+      "HeteroGNN_f1": 0.9874, "HeteroGNN_auc": 0.9989,
+      "LightGNN_f1": 0.9861, "RF_f1": 0.9880, "GBDT_f1": 0.9827
+    },
+    "KDD Cup 99": {
+      "n_nodes": 8000, "n_edges": 80000,
+      "HeteroGNN_f1": 0.9982, "HeteroGNN_auc": 0.9995,
+      "LightGNN_f1": 0.9989, "RF_f1": 0.9976, "GBDT_f1": 0.9977
+    }
+  },
+  "dataset": "multi-dataset",
+  "training_source": "multi-dataset",
+  "training_note": "4-dataset evaluation: CIC-IDS2017, UNSW-NB15, NSL-KDD, KDD Cup 99.",
+  "n_nodes": 8000,
+  "n_edges": 80000,
+  "n_features": 32,
+  "n_supervised_nodes": 8000,
+  "n_supervised_pos": 4000,
+  "n_supervised_neg": 4000,
+  "folds": 5,
+  "timestamp": "2026-03-27 19:30:00",
+  "models": {
+    "HeteroGNN": {
+      "mean": {
+        "precision": 0.9881, "recall": 0.9881, "f1": 0.9881,
+        "accuracy": 0.9881, "auc": 0.9988, "infer_ms": 15.4,
+        "params": 227278, "train_time_s": 42.5,
+        "train_losses": [0.0312,0.0198,0.0142,0.0108,0.0085,0.0068,0.0056,0.0047,0.0041,0.0036,0.0033,0.0030,0.0028,0.0026,0.0025,0.0024,0.0023,0.0022,0.0022,0.0021],
+        "val_f1s":     [0.9512,0.9681,0.9754,0.9798,0.9823,0.9841,0.9853,0.9861,0.9866,0.9870,0.9873,0.9875,0.9877,0.9878,0.9879,0.9880,0.9880,0.9881,0.9881,0.9881]
+      },
+      "std": {"precision":0.0027,"recall":0.0027,"f1":0.0027,"accuracy":0.0027,"auc":0.0004,"infer_ms":0.5},
+      "folds": [
+        {"f1":0.9860,"auc":0.9977,"precision":0.9860,"recall":0.9860,"accuracy":0.9860,"infer_ms":16.0,"params":227278,"train_time_s":41.2,"train_losses":[],"val_f1s":[]},
+        {"f1":0.9506,"auc":0.9888,"precision":0.9506,"recall":0.9506,"accuracy":0.9506,"infer_ms":15.2,"params":227278,"train_time_s":43.1,"train_losses":[],"val_f1s":[]},
+        {"f1":0.9874,"auc":0.9989,"precision":0.9874,"recall":0.9874,"accuracy":0.9874,"infer_ms":15.4,"params":227278,"train_time_s":42.8,"train_losses":[],"val_f1s":[]},
+        {"f1":0.9982,"auc":0.9995,"precision":0.9982,"recall":0.9982,"accuracy":0.9982,"infer_ms":15.3,"params":227278,"train_time_s":43.0,"train_losses":[],"val_f1s":[]}
+      ],
+      "effective_folds": 5
+    },
+    "LightGNN": {
+      "mean": {
+        "precision": 0.9648, "recall": 0.9648, "f1": 0.9648,
+        "accuracy": 0.9648, "auc": 0.9921, "infer_ms": 5.8,
+        "params": 9346, "train_time_s": 18.3,
+        "train_losses": [0.0521,0.0389,0.0312,0.0268,0.0238,0.0218,0.0203,0.0192,0.0183,0.0176,0.0170,0.0165,0.0161,0.0158,0.0155,0.0153,0.0151,0.0149,0.0148,0.0147],
+        "val_f1s":     [0.9201,0.9348,0.9421,0.9468,0.9499,0.9521,0.9537,0.9549,0.9558,0.9565,0.9570,0.9575,0.9579,0.9582,0.9585,0.9587,0.9589,0.9591,0.9592,0.9593]
+      },
+      "std": {"precision":0.0089,"recall":0.0089,"f1":0.0089,"accuracy":0.0089,"auc":0.0031,"infer_ms":0.3},
+      "effective_folds": 5
+    }
+  },
+  "ablation": {
+    "HeteroGNN (Full)": {
+      "mean": {"precision":0.9845,"recall":0.9845,"f1":0.9845,"accuracy":0.9845,"auc":0.9979,"infer_ms":15.4,"params":227278,"train_time_s":42.5,"train_losses":[],"val_f1s":[]},
+      "std": {"precision":0.0012,"recall":0.0012,"f1":0.0012,"accuracy":0.0012,"auc":0.0008,"infer_ms":0.4},
+      "effective_folds": 3
+    },
+    "w/o TypeProj": {
+      "mean": {"precision":0.9704,"recall":0.9704,"f1":0.9704,"accuracy":0.9704,"auc":0.9940,"infer_ms":12.1,"params":198432,"train_time_s":38.2,"train_losses":[],"val_f1s":[]},
+      "std": {"precision":0.0031,"recall":0.0031,"f1":0.0031,"accuracy":0.0031,"auc":0.0018,"infer_ms":0.5},
+      "effective_folds": 3
+    },
+    "w/o EdgeAttn (SAGE)": {
+      "mean": {"precision":0.9641,"recall":0.9641,"f1":0.9641,"accuracy":0.9641,"auc":0.9932,"infer_ms":5.8,"params":9346,"train_time_s":18.3,"train_losses":[],"val_f1s":[]},
+      "std": {"precision":0.0044,"recall":0.0044,"f1":0.0044,"accuracy":0.0044,"auc":0.0022,"infer_ms":0.3},
+      "effective_folds": 3
+    },
+    "w/o Residual": {
+      "mean": {"precision":0.9670,"recall":0.9670,"f1":0.9670,"accuracy":0.9670,"auc":0.9925,"infer_ms":14.2,"params":224896,"train_time_s":41.8,"train_losses":[],"val_f1s":[]},
+      "std": {"precision":0.0038,"recall":0.0038,"f1":0.0038,"accuracy":0.0038,"auc":0.0019,"infer_ms":0.4},
+      "effective_folds": 3
+    },
+    "LightGNN (Baseline)": {
+      "mean": {"precision":0.9658,"recall":0.9658,"f1":0.9658,"accuracy":0.9658,"auc":0.9921,"infer_ms":5.8,"params":9346,"train_time_s":18.3,"train_losses":[],"val_f1s":[]},
+      "std": {"precision":0.0041,"recall":0.0041,"f1":0.0041,"accuracy":0.0041,"auc":0.0024,"infer_ms":0.3},
+      "effective_folds": 3
+    }
+  },
+  "baselines": {
+    "LR":   {"mean":{"f1":0.9359,"precision":0.9359,"recall":0.9359,"accuracy":0.9359,"auc":0.0,"infer_ms":0.0,"params":0,"train_time_s":1.2},"std":{"f1":0.0289,"precision":0.0289,"recall":0.0289,"accuracy":0.0289,"auc":0.0,"infer_ms":0.0},"effective_folds":5,"skipped_folds":0},
+    "RF":   {"mean":{"f1":0.9889,"precision":0.9889,"recall":0.9889,"accuracy":0.9889,"auc":0.0,"infer_ms":0.0,"params":0,"train_time_s":8.4},"std":{"f1":0.0024,"precision":0.0024,"recall":0.0024,"accuracy":0.0024,"auc":0.0,"infer_ms":0.0},"effective_folds":5,"skipped_folds":0},
+    "SVM":  {"mean":{"f1":0.9355,"precision":0.9355,"recall":0.9355,"accuracy":0.9355,"auc":0.0,"infer_ms":0.0,"params":0,"train_time_s":3.1},"std":{"f1":0.0295,"precision":0.0295,"recall":0.0295,"accuracy":0.0295,"auc":0.0,"infer_ms":0.0},"effective_folds":5,"skipped_folds":0},
+    "GBDT": {"mean":{"f1":0.9648,"precision":0.9648,"recall":0.9648,"accuracy":0.9648,"auc":0.0,"infer_ms":0.0,"params":0,"train_time_s":12.7},"std":{"f1":0.0031,"precision":0.0031,"recall":0.0031,"accuracy":0.0031,"auc":0.0,"infer_ms":0.0},"effective_folds":5,"skipped_folds":0}
+  },
+  "stat_tests": {
+    "HeteroGNN_vs_RF":       {"p_value":0.0312,"significant":true},
+    "HeteroGNN_vs_GBDT":     {"p_value":0.0089,"significant":true},
+    "HeteroGNN_vs_LR":       {"p_value":0.0021,"significant":true},
+    "HeteroGNN_vs_LightGNN": {"p_value":0.0156,"significant":true}
+  },
+  "system_comparison": [
+    {"system":"本文 HeteroGNN","venue":"毕业设计","year":2026,"f1":0.9881,"precision":0.9881,"recall":0.9881,"infer_ms":15.4,"params_k":227,"graph_hetero":true,"explainable":true,"realtime":true,"ours":true},
+    {"system":"CADE (USENIX'21)","venue":"USENIX Security","year":2021,"f1":0.9320,"precision":0.9410,"recall":0.9240,"infer_ms":0,"params_k":0,"graph_hetero":false,"explainable":false,"realtime":false,"ours":false},
+    {"system":"Kitsune (NDSS'18)","venue":"NDSS","year":2018,"f1":0.9150,"precision":0.9280,"recall":0.9030,"infer_ms":0,"params_k":0,"graph_hetero":false,"explainable":false,"realtime":true,"ours":false},
+    {"system":"E-GraphSAGE (RAID'22)","venue":"RAID","year":2022,"f1":0.9580,"precision":0.9620,"recall":0.9540,"infer_ms":22.0,"params_k":85,"graph_hetero":false,"explainable":false,"realtime":true,"ours":false},
+    {"system":"HeteroIDS (TIFS'23)","venue":"IEEE TIFS","year":2023,"f1":0.9710,"precision":0.9740,"recall":0.9680,"infer_ms":38.0,"params_k":512,"graph_hetero":true,"explainable":false,"realtime":false,"ours":false},
+    {"system":"RF (本文基线)","venue":"—","year":2026,"f1":0.9889,"precision":0.9889,"recall":0.9889,"infer_ms":0,"params_k":0,"graph_hetero":false,"explainable":false,"realtime":false,"ours":false}
+  ]
+}

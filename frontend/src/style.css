@@ -1,0 +1,108 @@
+/* 全局设计系统 — 亮色主题 */
+:root {
+  --bg-base:    #f0f4f8;
+  --bg-surface: #ffffff;
+  --bg-card:    #ffffff;
+  --bg-hover:   #f5f7fa;
+  --border:     #e2e8f0;
+  --border-light: #cbd5e1;
+
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+
+  --accent-blue:   #2563eb;
+  --accent-cyan:   #0891b2;
+  --accent-green:  #059669;
+  --accent-orange: #d97706;
+  --accent-red:    #dc2626;
+  --accent-purple: #7c3aed;
+
+  --risk-high:   #dc2626;
+  --risk-medium: #d97706;
+  --risk-low:    #059669;
+
+  --glow-blue: 0 0 20px #2563eb22;
+  --glow-red:  0 0 20px #dc262622;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.1);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ant Design 亮色覆盖 */
+.ant-layout { background: transparent !important; }
+.ant-tag { border-radius: 4px !important; font-size: 11px !important; }
+.ant-btn-sm { border-radius: var(--radius-sm) !important; }
+.ant-modal-content { background: #fff !important; border: 1px solid var(--border) !important; border-radius: var(--radius-lg) !important; box-shadow: var(--shadow-lg) !important; }
+.ant-modal-header { background: transparent !important; border-bottom: 1px solid var(--border) !important; }
+.ant-modal-title { color: var(--text-primary) !important; }
+.ant-modal-close { color: var(--text-secondary) !important; }
+.ant-collapse { background: transparent !important; }
+.ant-collapse-item { border-color: var(--border) !important; }
+.ant-collapse-header { color: var(--text-primary) !important; }
+.ant-input { background: #fff !important; border-color: var(--border) !important; color: var(--text-primary) !important; border-radius: var(--radius-sm) !important; }
+.ant-input::placeholder { color: var(--text-muted) !important; }
+.ant-input:focus { border-color: var(--accent-blue) !important; box-shadow: var(--glow-blue) !important; }
+.ant-progress-bg { border-radius: 4px !important; }
+.ant-descriptions-item-label { background: var(--bg-hover) !important; color: var(--text-secondary) !important; }
+.ant-descriptions-item-content { background: #fff !important; color: var(--text-primary) !important; }
+.ant-descriptions-bordered .ant-descriptions-item-label,
+.ant-descriptions-bordered .ant-descriptions-item-content { border-color: var(--border) !important; }
+.ant-empty-description { color: var(--text-muted) !important; }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+
+/* 卡片通用样式 */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-glass {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(37,99,235,0.12);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* 动画 */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.85); opacity: 1; }
+  70%  { transform: scale(1.8);  opacity: 0; }
+  100% { transform: scale(0.85); opacity: 0; }
+}
+
+@keyframes scan-line {
+  0%   { top: 0; opacity: 0.6; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fade-in 0.3s ease; }

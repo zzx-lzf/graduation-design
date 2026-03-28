@@ -1,0 +1,15 @@
+# 内置样本恶意 IP 黑名单（用于演示）
+# 格式: IP,来源,标签,风险分
+185.220.101.45,feodo_tracker,C2:Emotet,0.95
+185.220.101.47,feodo_tracker,C2:TrickBot,0.93
+91.108.4.0,emerging_threats,Botnet:Mirai,0.88
+45.142.212.100,cins_score,Scanner:Masscan,0.82
+194.165.16.11,urlhaus,Malware:AsyncRAT,0.91
+23.106.215.76,feodo_tracker,C2:QakBot,0.89
+5.188.206.14,emerging_threats,Botnet:Mozi,0.85
+193.32.162.157,threatfox,RAT:NjRAT,0.87
+198.199.120.0,cins_score,Scanner:ZMap,0.79
+104.21.0.0,local_blacklist,Suspicious,0.72
+10.0.0.200,local_blacklist,InternalThreat,0.76
+172.16.0.99,local_blacklist,LateralMove,0.81
+192.168.1.200,local_blacklist,PortScan,0.78

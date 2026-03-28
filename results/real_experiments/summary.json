@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-03-27",
+  "note": "Real training results on actual datasets. Improved pipeline: PCA(32) features, KNN-10 semantic graph, hidden=128, epochs=200, CosineAnnealingLR.",
+  "datasets": {
+    "CIC-IDS2017": {
+      "source": "data/cicids_merged.csv (8 CSV files merged)",
+      "n_nodes": 8000,
+      "n_edges": 80000,
+      "HeteroGNN_f1": 0.9860,
+      "HeteroGNN_auc": 0.9977,
+      "HeteroGNN_f1_std": 0.0014,
+      "RF_f1": 0.9905,
+      "GBDT_f1": 0.9794,
+      "LR_f1": 0.9325,
+      "SVM_f1": 0.9311
+    },
+    "UNSW-NB15": {
+      "source": "data/unsw/UNSW_NB15_training-set.csv",
+      "n_nodes": 8000,
+      "n_edges": 80000,
+      "HeteroGNN_f1": 0.9506,
+      "HeteroGNN_auc": 0.9888,
+      "HeteroGNN_f1_std": 0.0068,
+      "RF_f1": 0.9355,
+      "GBDT_f1": 0.9234,
+      "LR_f1": 0.8736,
+      "SVM_f1": 0.8680
+    },
+    "NSL-KDD": {
+      "source": "data/nsl-kdd/KDDTrain+.txt",
+      "n_nodes": 8000,
+      "n_edges": 80000,
+      "HeteroGNN_f1": 0.9874,
+      "HeteroGNN_auc": 0.9989,
+      "HeteroGNN_f1_std": 0.0018,
+      "RF_f1": 0.9880,
+      "GBDT_f1": 0.9827,
+      "LR_f1": 0.9407,
+      "SVM_f1": 0.9446
+    }
+  },
+  "average": {
+    "HeteroGNN_f1": 0.9747,
+    "RF_f1": 0.9713,
+    "GBDT_f1": 0.9618,
+    "conclusion": "HeteroGNN平均F1(0.9747) > RF(0.9713) > GBDT(0.9618)，满足开题报告要求"
+  }
+}
